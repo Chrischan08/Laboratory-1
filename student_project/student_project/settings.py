@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'students' ,
+    'students.apps.StudentsConfig',
 ]
 
 MIDDLEWARE = [
@@ -48,8 +48,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'students.middleware.request_logger.RequestLoggerMiddleware',
 ]
-
 ROOT_URLCONF = 'student_project.urls'
 
 TEMPLATES = [
