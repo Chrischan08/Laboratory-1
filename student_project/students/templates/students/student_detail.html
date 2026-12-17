@@ -1,15 +1,173 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Details</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details | Student Information System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #001964;
+            color: #ffffff;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .badge-id {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .details-body {
+            padding: 28px 32px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .course-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            background-color: #e6ebf5;
+            color: #001964;
+        }
+
+        .footer-actions {
+            padding: 20px 32px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background-color: #001964;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #002899;
+        }
+
+        .btn-back:active {
+            transform: scale(0.98);
+        }
+    </style>
 </head>
 <body>
-    <h1>Student Details</h1>
-    <p><strong>Student ID:</strong> {{ student.id }}</p>
-    <p><strong>First Name:</strong> {{ student.firstname }}</p>
-    <p><strong>Last Name:</strong> {{ student.lastname }}</p>
-    <p><strong>Course:</strong> {{ student.course }}</p>
-    <p><strong>Age:</strong> {{ student.age }}</p>
-    <a href="{% url 'student_list' %}">Back to Student List</a>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Student Details</h1>
+                <p>Student Information System</p>
+            </div>
+            <div class="badge-id">
+                ID #{{ student.id }}
+            </div>
+        </div>
+
+        <div class="details-body">
+            <div class="detail-row">
+                <span class="detail-label">Student ID</span>
+                <span class="detail-value">#{{ student.id }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">First Name</span>
+                <span class="detail-value">{{ student.firstname }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Last Name</span>
+                <span class="detail-value">{{ student.lastname }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Course</span>
+                <span class="course-pill">{{ student.course }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Age</span>
+                <span class="detail-value">{{ student.age }} years old</span>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <a href="{% url 'student_list' %}" class="btn-back">&larr; Back to Student List</a>
+        </div>
+    </div>
 </body>
 </html>
